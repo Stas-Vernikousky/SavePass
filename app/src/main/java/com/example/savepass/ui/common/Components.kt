@@ -11,6 +11,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,7 +24,12 @@ import com.example.savepass.R
 import com.example.savepass.domain.security.PasswordGenerator
 import com.example.savepass.domain.security.PasswordStrength
 import com.example.savepass.ui.theme.AvatarPalette
+import com.example.savepass.ui.theme.StrengthFair
+import com.example.savepass.ui.theme.StrengthGood
+import com.example.savepass.ui.theme.StrengthStrong
+import com.example.savepass.ui.theme.StrengthWeak
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 /** Colored circle with the first letter of the service name — the "logo". */
 @Composable
@@ -51,13 +57,18 @@ fun LetterAvatar(
 fun avatarColorFor(title: String): Color =
     AvatarPalette[abs(title.hashCode()) % AvatarPalette.size]
 
-/** Strength bar + label for the generator and the editor. */
+/**
+ * Strength bar + label, concept-style: «Надёжный · 96 бит».
+ * Bar color stays semantic (red → emerald) so weak passwords are obvious.
+ */
 @Composable
 fun PasswordStrengthIndicator(
     password: String,
     modifier: Modifier = Modifier,
+    showBits: Boolean = true,
 ) {
     val strength = PasswordGenerator.strengthOf(password)
+    val bits = remember(password) { PasswordGenerator.entropyBits(password).roundToInt() }
     val fraction = when (strength) {
         PasswordStrength.WEAK -> 0.2f
         PasswordStrength.FAIR -> 0.4f
@@ -65,11 +76,11 @@ fun PasswordStrengthIndicator(
         PasswordStrength.STRONG -> 0.8f
         PasswordStrength.EXCELLENT -> 1.0f
     }
-    val color = when (strength) {
-        PasswordStrength.WEAK -> MaterialTheme.colorScheme.error
-        PasswordStrength.FAIR -> Color(0xFFE6A700)
-        PasswordStrength.GOOD -> Color(0xFF9AA50A)
-        PasswordStrength.STRONG, PasswordStrength.EXCELLENT -> Color(0xFF3B8A3E)
+    val barColor = when (strength) {
+        PasswordStrength.WEAK -> StrengthWeak
+        PasswordStrength.FAIR -> StrengthFair
+        PasswordStrength.GOOD -> StrengthGood
+        PasswordStrength.STRONG, PasswordStrength.EXCELLENT -> StrengthStrong
     }
     val label = when (strength) {
         PasswordStrength.WEAK -> R.string.gen_strength_weak
@@ -82,13 +93,18 @@ fun PasswordStrengthIndicator(
         LinearProgressIndicator(
             progress = { fraction },
             modifier = Modifier.fillMaxWidth(),
-            color = color,
+            color = barColor,
+            trackColor = MaterialTheme.colorScheme.surfaceVariant,
         )
         Text(
-            text = stringResource(label),
+            text = if (showBits) {
+                stringResource(R.string.detail_strength_bits, stringResource(label), bits)
+            } else {
+                stringResource(label)
+            },
             style = MaterialTheme.typography.labelSmall,
-            color = color,
-            modifier = Modifier.padding(top = 2.dp),
+            color = barColor,
+            modifier = Modifier.padding(top = 4.dp),
         )
     }
 }

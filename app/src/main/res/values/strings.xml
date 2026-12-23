@@ -44,16 +44,26 @@
     <string name="unlock_biometric_title">Unlock SavePass</string>
     <string name="unlock_biometric_subtitle">Use your fingerprint or face</string>
 
-    <!-- Home -->
-    <string name="home_search_hint">Search by first letter…</string>
+    <!-- Bottom navigation / Vault -->
+    <string name="vault_title">Vault</string>
+    <string name="vault_encrypted">Encrypted</string>
+    <string name="tab_generator">Generator</string>
+    <string name="tab_security">Security</string>
+    <string name="filter_all">All</string>
+    <string name="home_search_hint">Search vault…</string>
     <string name="home_empty_title">No records yet</string>
     <string name="home_empty_text">Tap “+” to add your first account.</string>
     <string name="home_sort_by_title">Sort by name</string>
     <string name="home_sort_by_date">Sort by change date</string>
-    <string name="home_menu_settings">Settings</string>
     <string name="home_add_entry">Add account</string>
     <string name="home_deleted">Record deleted</string>
     <string name="home_undo">Undo</string>
+
+    <!-- Generator screen -->
+    <string name="generator_title">Generator</string>
+
+    <!-- Security screen -->
+    <string name="security_title">Security</string>
 
     <!-- Sync -->
     <string name="sync_status_never">Never synced</string>
@@ -73,9 +83,10 @@
     <string name="conflict_merge_unavailable">Merge is unavailable: the backup was created with a different master password.</string>
 
     <!-- Detail -->
-    <string name="detail_login">Login / email</string>
+    <string name="details_title">Details</string>
+    <string name="detail_login">Username</string>
     <string name="detail_password">Password</string>
-    <string name="detail_url">URL</string>
+    <string name="detail_url">Website</string>
     <string name="detail_notes">Notes</string>
     <string name="detail_show_password">Show password</string>
     <string name="detail_hide_password">Hide password</string>
@@ -83,6 +94,9 @@
     <string name="detail_copy_password">Copy password</string>
     <string name="detail_open_url">Open in browser</string>
     <string name="detail_updated">Updated %1$s</string>
+    <string name="detail_strength_bits">%1$s · %2$d-bit</string>
+    <string name="action_share">Share</string>
+    <string name="action_move_to_trash">Move to Trash</string>
     <string name="detail_delete_title">Delete record?</string>
     <string name="detail_delete_message">“%1$s” will be moved to trash and removed from the cloud backup at the next sync.</string>
     <string name="detail_delete_confirm">Delete</string>

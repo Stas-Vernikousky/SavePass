@@ -64,19 +64,32 @@ object PasswordGenerator {
 
     /** Shannon-entropy estimate of the character pool × length. */
     fun strengthOf(password: String): PasswordStrength {
+        val poolSize = poolSizeOf(password)
+        if (poolSize == 0) return PasswordStrength.WEAK
+        return strengthOfBits(entropyBits(password))
+    }
+
+    /** Estimated entropy in bits: length × log2(pool size). Shown as «N бит» in the UI. */
+    fun entropyBits(password: String): Double {
+        val poolSize = poolSizeOf(password)
+        if (poolSize == 0) return 0.0
+        return password.length * log2(poolSize.toDouble())
+    }
+
+    private fun poolSizeOf(password: String): Int {
         var poolSize = 0
         if (password.any { it in LOWERCASE }) poolSize += LOWERCASE.length
         if (password.any { it in UPPERCASE }) poolSize += UPPERCASE.length
         if (password.any { it in DIGITS }) poolSize += DIGITS.length
         if (password.any { it in SYMBOLS }) poolSize += SYMBOLS.length
-        if (poolSize == 0) return PasswordStrength.WEAK
-        val entropyBits = password.length * log2(poolSize.toDouble())
-        return when {
-            entropyBits < 40 -> PasswordStrength.WEAK
-            entropyBits < 60 -> PasswordStrength.FAIR
-            entropyBits < 80 -> PasswordStrength.GOOD
-            entropyBits < 100 -> PasswordStrength.STRONG
-            else -> PasswordStrength.EXCELLENT
-        }
+        return poolSize
+    }
+
+    private fun strengthOfBits(entropyBits: Double): PasswordStrength = when {
+        entropyBits < 40 -> PasswordStrength.WEAK
+        entropyBits < 60 -> PasswordStrength.FAIR
+        entropyBits < 80 -> PasswordStrength.GOOD
+        entropyBits < 100 -> PasswordStrength.STRONG
+        else -> PasswordStrength.EXCELLENT
     }
 }

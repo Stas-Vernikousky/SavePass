@@ -44,16 +44,26 @@
     <string name="unlock_biometric_title">Разблокировать SavePass</string>
     <string name="unlock_biometric_subtitle">Используйте отпечаток или лицо</string>
 
-    <!-- Главный экран -->
-    <string name="home_search_hint">Поиск по первой букве…</string>
+    <!-- Нижняя навигация / Хранилище -->
+    <string name="vault_title">Хранилище</string>
+    <string name="vault_encrypted">Зашифровано</string>
+    <string name="tab_generator">Генератор</string>
+    <string name="tab_security">Защита</string>
+    <string name="filter_all">Все</string>
+    <string name="home_search_hint">Поиск по хранилищу…</string>
     <string name="home_empty_title">Записей пока нет</string>
     <string name="home_empty_text">Нажмите «+», чтобы добавить первый аккаунт.</string>
     <string name="home_sort_by_title">Сортировать по названию</string>
     <string name="home_sort_by_date">Сортировать по дате изменения</string>
-    <string name="home_menu_settings">Настройки</string>
     <string name="home_add_entry">Добавить аккаунт</string>
     <string name="home_deleted">Запись удалена</string>
     <string name="home_undo">Отменить</string>
+
+    <!-- Экран генератора -->
+    <string name="generator_title">Генератор</string>
+
+    <!-- Экран защиты -->
+    <string name="security_title">Защита</string>
 
     <!-- Синхронизация -->
     <string name="sync_status_never">Нет синхронизации</string>
@@ -73,9 +83,10 @@
     <string name="conflict_merge_unavailable">Объединение недоступно: копия создана с другим мастер-паролем.</string>
 
     <!-- Просмотр записи -->
+    <string name="details_title">Просмотр</string>
     <string name="detail_login">Логин / email</string>
     <string name="detail_password">Пароль</string>
-    <string name="detail_url">URL</string>
+    <string name="detail_url">Сайт</string>
     <string name="detail_notes">Заметки</string>
     <string name="detail_show_password">Показать пароль</string>
     <string name="detail_hide_password">Скрыть пароль</string>
@@ -83,6 +94,9 @@
     <string name="detail_copy_password">Копировать пароль</string>
     <string name="detail_open_url">Открыть в браузере</string>
     <string name="detail_updated">Обновлено %1$s</string>
+    <string name="detail_strength_bits">%1$s · %2$d бит</string>
+    <string name="action_share">Поделиться</string>
+    <string name="action_move_to_trash">В корзину</string>
     <string name="detail_delete_title">Удалить запись?</string>
     <string name="detail_delete_message">«%1$s» будет перемещена в корзину и удалена из облачной копии при следующей синхронизации.</string>
     <string name="detail_delete_confirm">Удалить</string>
