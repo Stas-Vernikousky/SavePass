@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base theme for the single-activity Compose app. -->
+    <style name="Theme.SavePass" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Transparent host for the Autofill biometric confirmation dialog. -->
+    <style name="Theme.SavePass.Translucent">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+    </style>
+</resources>

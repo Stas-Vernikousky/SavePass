@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Metadata for SavePassAutofillService. settingsActivity is opened from
+  Settings > Passwords & accounts > SavePass.
+-->
+<autofill-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.example.savepass.MainActivity" />

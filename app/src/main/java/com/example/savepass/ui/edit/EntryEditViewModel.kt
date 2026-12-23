@@ -1,0 +1,132 @@
+package com.example.savepass.ui.edit
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.savepass.domain.model.EntryCategory
+import com.example.savepass.domain.model.VaultEntry
+import com.example.savepass.domain.security.GeneratorOptions
+import com.example.savepass.domain.usecase.GeneratePasswordUseCase
+import com.example.savepass.domain.usecase.GetEntryUseCase
+import com.example.savepass.domain.usecase.SaveEntryUseCase
+import com.example.savepass.ui.navigation.Routes
+import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.UUID
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+data class EditUiState(
+    val entryId: String? = null,
+    val title: String = "",
+    val login: String = "",
+    val password: String = "",
+    val url: String = "",
+    val notes: String = "",
+    val category: EntryCategory = EntryCategory.OTHER,
+    val tagsInput: String = "",
+    val isNew: Boolean = true,
+    val showGenerator: Boolean = false,
+    val generatorOptions: GeneratorOptions = GeneratorOptions(),
+    val generatedPassword: String = "",
+    val titleError: Boolean = false,
+    val createdAt: Long = 0L,
+)
+
+/**
+ * Editor with the built-in generator. For brand-new records a strong password
+ * is auto-suggested right away (spec: «авто-предложение сильного пароля»).
+ */
+@HiltViewModel
+class EntryEditViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
+    private val getEntryUseCase: GetEntryUseCase,
+    private val saveEntryUseCase: SaveEntryUseCase,
+    private val generatePasswordUseCase: GeneratePasswordUseCase,
+) : ViewModel() {
+
+    private val routeEntryId: String? = savedStateHandle[Routes.EDIT_ARG_ID]
+
+    private val _ui = MutableStateFlow(EditUiState())
+    val ui: StateFlow<EditUiState> = _ui.asStateFlow()
+
+    private val _saved = MutableStateFlow(false)
+    val saved: StateFlow<Boolean> = _saved.asStateFlow()
+
+    init {
+        if (routeEntryId != null) {
+            viewModelScope.launch {
+                getEntryUseCase(routeEntryId)?.let { entry ->
+                    _ui.value = EditUiState(
+                        entryId = entry.id,
+                        title = entry.title,
+                        login = entry.login.orEmpty(),
+                        password = entry.password.orEmpty(),
+                        url = entry.url.orEmpty(),
+                        notes = entry.notes.orEmpty(),
+                        category = entry.category,
+                        tagsInput = entry.tags.joinToString(", "),
+                        isNew = false,
+                        createdAt = entry.createdAt,
+                    )
+                }
+            }
+        } else {
+            // Auto-suggest for new entries.
+            val suggested = generatePasswordUseCase(GeneratorOptions())
+            _ui.update { it.copy(password = suggested, generatedPassword = suggested) }
+        }
+    }
+
+    fun onTitleChange(value: String) = _ui.update { it.copy(title = value, titleError = false) }
+    fun onLoginChange(value: String) = _ui.update { it.copy(login = value) }
+    fun onPasswordChange(value: String) = _ui.update { it.copy(password = value) }
+    fun onUrlChange(value: String) = _ui.update { it.copy(url = value) }
+    fun onNotesChange(value: String) = _ui.update { it.copy(notes = value) }
+    fun onCategoryChange(value: EntryCategory) = _ui.update { it.copy(category = value) }
+    fun onTagsChange(value: String) = _ui.update { it.copy(tagsInput = value) }
+
+    fun toggleGenerator() = _ui.update {
+        it.copy(
+            showGenerator = !it.showGenerator,
+            generatedPassword = it.generatedPassword.ifEmpty { generatePasswordUseCase(it.generatorOptions) },
+        )
+    }
+
+    fun onGeneratorOptionsChange(options: GeneratorOptions) = _ui.update {
+        it.copy(generatorOptions = options, generatedPassword = generatePasswordUseCase(options))
+    }
+
+    fun regenerate() = _ui.update {
+        it.copy(generatedPassword = generatePasswordUseCase(it.generatorOptions))
+    }
+
+    fun useGeneratedPassword() = _ui.update {
+        it.copy(password = it.generatedPassword, showGenerator = false)
+    }
+
+    fun save() {
+        val state = _ui.value
+        if (state.title.isBlank()) {
+            _ui.update { it.copy(titleError = true) }
+            return
+        }
+        viewModelScope.launch {
+            val entry = VaultEntry(
+                id = state.entryId ?: UUID.randomUUID().toString(),
+                title = state.title.trim(),
+                login = state.login.trim().ifEmpty { null },
+                password = state.password.ifEmpty { null },
+                url = state.url.trim().ifEmpty { null },
+                notes = state.notes.ifBlank { null },
+                category = state.category,
+                tags = state.tagsInput.split(',').map { it.trim() }.filter { it.isNotEmpty() },
+                createdAt = state.createdAt,
+            )
+            saveEntryUseCase(entry).onSuccess { _saved.value = true }
+        }
+    }
+}

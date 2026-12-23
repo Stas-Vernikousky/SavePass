@@ -1,0 +1,172 @@
+<resources>
+    <string name="app_name">SavePass</string>
+
+    <!-- Общее -->
+    <string name="ok">ОК</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete">Удалить</string>
+    <string name="save">Сохранить</string>
+    <string name="edit">Изменить</string>
+    <string name="back">Назад</string>
+    <string name="copy">Копировать</string>
+    <string name="copied">Скопировано</string>
+    <string name="clipboard_cleared">Буфер обмена очищен</string>
+    <string name="clipboard_copied_login">Логин скопирован — очистка через %1$d с</string>
+    <string name="clipboard_copied_password">Пароль скопирован — очистка через %1$d с</string>
+    <string name="clipboard_copied_url">URL скопирован — очистка через %1$d с</string>
+    <string name="error_generic">Что-то пошло не так. Попробуйте ещё раз.</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_welcome_title">Добро пожаловать в SavePass</string>
+    <string name="onboarding_welcome_text">Персональный менеджер паролей. Все данные хранятся на устройстве в зашифрованном хранилище и, по желанию, резервируются в вашей личной папке Google Drive.</string>
+    <string name="onboarding_security_title">Надёжная защита</string>
+    <string name="onboarding_security_text">Хранилище защищено мастер-паролем (PBKDF2, 310 000 итераций) и биометрией. Пароль нигде не хранится, а скриншоты приложения запрещены.</string>
+    <string name="onboarding_drive_title">Зашифрованная копия в Google Drive</string>
+    <string name="onboarding_drive_text">Запрашивается доступ ТОЛЬКО к скрытой папке AppData на вашем Диске. Файл резервной копии невидим для вас и других приложений и дополнительно шифруется перед выгрузкой. Другие доступы к Drive не нужны — именно поэтому запрашивается одно-единственное разрешение.</string>
+    <string name="onboarding_drive_connect">Подключить Google Drive</string>
+    <string name="onboarding_drive_skip">Позже</string>
+    <string name="onboarding_drive_connected">Google Drive подключён</string>
+    <string name="onboarding_password_title">Задайте мастер-пароль</string>
+    <string name="onboarding_password_text">Он шифрует все записи и нужен, когда биометрия недоступна. Пароль никуда не отправляется и не может быть восстановлен.</string>
+    <string name="onboarding_password_hint">Мастер-пароль</string>
+    <string name="onboarding_password_confirm_hint">Повторите мастер-пароль</string>
+    <string name="onboarding_create_button">Создать хранилище</string>
+    <string name="onboarding_password_mismatch">Пароли не совпадают</string>
+    <string name="onboarding_password_too_short">Минимум 8 символов</string>
+    <string name="onboarding_get_started">Начать</string>
+
+    <!-- Разблокировка -->
+    <string name="unlock_title">Хранилище заблокировано</string>
+    <string name="unlock_subtitle">Подтвердите, что это вы, чтобы открыть SavePass</string>
+    <string name="unlock_password_hint">Мастер-пароль</string>
+    <string name="unlock_button">Разблокировать</string>
+    <string name="unlock_wrong_password">Неверный мастер-пароль</string>
+    <string name="unlock_biometric_title">Разблокировать SavePass</string>
+    <string name="unlock_biometric_subtitle">Используйте отпечаток или лицо</string>
+
+    <!-- Главный экран -->
+    <string name="home_search_hint">Поиск по первой букве…</string>
+    <string name="home_empty_title">Записей пока нет</string>
+    <string name="home_empty_text">Нажмите «+», чтобы добавить первый аккаунт.</string>
+    <string name="home_sort_by_title">Сортировать по названию</string>
+    <string name="home_sort_by_date">Сортировать по дате изменения</string>
+    <string name="home_menu_settings">Настройки</string>
+    <string name="home_add_entry">Добавить аккаунт</string>
+    <string name="home_deleted">Запись удалена</string>
+    <string name="home_undo">Отменить</string>
+
+    <!-- Синхронизация -->
+    <string name="sync_status_never">Нет синхронизации</string>
+    <string name="sync_status_syncing">Синхронизация…</string>
+    <string name="sync_status_synced_at">Синхронизировано в %1$s</string>
+    <string name="sync_status_off">Резервное копирование отключено</string>
+    <string name="sync_status_error">Ошибка синхронизации: %1$s</string>
+    <string name="sync_status_auth_required">Требуется вход в Google</string>
+    <string name="sync_status_not_connected">Drive не подключён</string>
+
+    <!-- Диалог конфликта -->
+    <string name="conflict_title">В облаке более новая копия</string>
+    <string name="conflict_message">Резервная копия от %1$s новее локальных данных.</string>
+    <string name="conflict_download">Скачать с облака</string>
+    <string name="conflict_keep_local">Оставить локальную</string>
+    <string name="conflict_merge">Объединить</string>
+    <string name="conflict_merge_unavailable">Объединение недоступно: копия создана с другим мастер-паролем.</string>
+
+    <!-- Просмотр записи -->
+    <string name="detail_login">Логин / email</string>
+    <string name="detail_password">Пароль</string>
+    <string name="detail_url">URL</string>
+    <string name="detail_notes">Заметки</string>
+    <string name="detail_show_password">Показать пароль</string>
+    <string name="detail_hide_password">Скрыть пароль</string>
+    <string name="detail_copy_login">Копировать логин</string>
+    <string name="detail_copy_password">Копировать пароль</string>
+    <string name="detail_open_url">Открыть в браузере</string>
+    <string name="detail_updated">Обновлено %1$s</string>
+    <string name="detail_delete_title">Удалить запись?</string>
+    <string name="detail_delete_message">«%1$s» будет перемещена в корзину и удалена из облачной копии при следующей синхронизации.</string>
+    <string name="detail_delete_confirm">Удалить</string>
+
+    <!-- Редактор -->
+    <string name="edit_new_title">Новый аккаунт</string>
+    <string name="edit_title_hint">Название сервиса</string>
+    <string name="edit_login_hint">Логин или email</string>
+    <string name="edit_password_hint">Пароль</string>
+    <string name="edit_url_hint">URL (необязательно)</string>
+    <string name="edit_notes_hint">Заметки (необязательно)</string>
+    <string name="edit_category_label">Категория</string>
+    <string name="edit_tags_hint">Теги через запятую</string>
+    <string name="edit_generate_password">Сгенерировать пароль</string>
+    <string name="edit_regenerate">Обновить</string>
+    <string name="edit_use_password">Использовать этот пароль</string>
+    <string name="edit_title_required">Укажите название</string>
+
+    <!-- Генератор -->
+    <string name="gen_length">Длина: %1$d</string>
+    <string name="gen_lowercase">Строчные (a–z)</string>
+    <string name="gen_uppercase">Прописные (A–Z)</string>
+    <string name="gen_digits">Цифры (0–9)</string>
+    <string name="gen_symbols">Символы (!@#$…)</string>
+    <string name="gen_exclude_ambiguous">Исключить похожие (I, l, 1, O, 0)</string>
+    <string name="gen_strength_weak">Слабый</string>
+    <string name="gen_strength_fair">Средний</string>
+    <string name="gen_strength_good">Хороший</string>
+    <string name="gen_strength_strong">Надёжный</string>
+    <string name="gen_strength_excellent">Отличный</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_appearance">Оформление</string>
+    <string name="settings_theme_system">Как в системе</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_sync_section">Резервные копии и синхронизация</string>
+    <string name="settings_auto_sync">Автосинхронизация после изменений</string>
+    <string name="settings_sync_now">Синхронизировать сейчас</string>
+    <string name="settings_last_sync_never">Синхронизации ещё не было</string>
+    <string name="settings_last_sync_at">Последняя синхронизация: %1$s</string>
+    <string name="settings_google_connect">Подключить Google Drive</string>
+    <string name="settings_google_disconnect">Отключить аккаунт Google</string>
+    <string name="settings_connected_as">Подключён аккаунт %1$s</string>
+    <string name="settings_security_section">Безопасность</string>
+    <string name="settings_lock_info">Блокировка через 60 секунд после ухода из приложения. Скриншоты и миниатюры в списке недавних приложений запрещены.</string>
+    <string name="settings_autofill_info">Чтобы включить автозаполнение: настройки системы → Пароли и аккаунты → Сервис автозаполнения → SavePass.</string>
+    <string name="settings_clipboard_info">Скопированные значения удаляются из буфера обмена через 60 секунд.</string>
+    <string name="settings_lock_now">Заблокировать сейчас</string>
+    <string name="settings_change_password">Сменить мастер-пароль</string>
+    <string name="settings_change_password_hint">Новый мастер-пароль</string>
+    <string name="settings_change_password_done">Мастер-пароль обновлён</string>
+
+    <!-- Автозаполнение -->
+    <string name="autofill_auth_title">SavePass</string>
+    <string name="autofill_auth_subtitle">Подтвердите биометрией, чтобы заполнить форму</string>
+    <string name="autofill_no_entries">Подходящих записей нет</string>
+
+    <!-- Категории -->
+    <string name="category_other">Другое</string>
+    <string name="category_email">Почта</string>
+    <string name="category_social">Соцсети</string>
+    <string name="category_finance">Финансы</string>
+    <string name="category_work">Работа</string>
+    <string name="category_shopping">Покупки</string>
+    <string name="category_entertainment">Развлечения</string>
+    <string name="category_development">Разработка</string>
+
+    <!-- Ошибки -->
+    <string name="error_network">Нет соединения. Проверьте сеть и попробуйте снова.</string>
+    <string name="error_auth_required">Войдите в аккаунт Google и попробуйте снова.</string>
+    <string name="error_no_account">Google Drive не подключён.</string>
+    <string name="error_drive">Ошибка Google Drive. Попробуйте позже.</string>
+    <string name="error_encryption">Ошибка расшифровки.</string>
+    <string name="error_wrong_password">Облачная копия создана с другим мастер-паролем. Разблокируйтесь мастер-паролем и повторите.</string>
+
+    <!-- Описания для доступности -->
+    <string name="cd_show_password">Показать пароль</string>
+    <string name="cd_hide_password">Скрыть пароль</string>
+    <string name="cd_copy">Копировать</string>
+    <string name="cd_sync">Синхронизировать</string>
+    <string name="cd_sort">Сортировка</string>
+    <string name="cd_settings">Настройки</string>
+    <string name="cd_generate">Сгенерировать пароль</string>
+    <string name="cd_open_url">Открыть ссылку</string>
+</resources>
