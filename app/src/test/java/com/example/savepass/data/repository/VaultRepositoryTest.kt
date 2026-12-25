@@ -2,9 +2,13 @@ package com.example.savepass.data.repository
 
 import com.example.savepass.core.crypto.FieldCodec
 import com.example.savepass.core.sync.SyncScheduler
+import com.example.savepass.data.icon.IconSource
 import com.example.savepass.data.local.EntryDao
 import com.example.savepass.data.local.EntryEntity
 import com.example.savepass.domain.model.VaultEntry
+import java.io.File
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.first
@@ -23,7 +27,13 @@ class VaultRepositoryTest {
 
     private val dao = FakeEntryDao()
     private val scheduler = FakeScheduler()
-    private val repository = VaultRepositoryImpl(dao, IdentityCodec(), scheduler)
+    private val repository = VaultRepositoryImpl(
+        dao,
+        IdentityCodec(),
+        scheduler,
+        FakeIconSource(),
+        CoroutineScope(Dispatchers.Unconfined),
+    )
 
     @Test
     fun `save encrypts sensitive fields and schedules a debounced sync`() = runTest {
@@ -118,7 +128,12 @@ private class FakeEntryDao : EntryDao {
     }
 
     override suspend fun softDelete(id: String, timestamp: Long) {
-        rows[id]?.let { rows[id] = it.copy(deletedAt = timestamp, updatedAt = timestamp) }
+        rows[id] = rows[id]?.copy(deletedAt = timestamp, updatedAt = timestamp) ?: return
+    }
+
+    override suspend fun updateIconPath(id: String, path: String?) {
+        val current = rows[id] ?: return
+        rows[id] = current.copy(iconPath = path)
     }
 
     override suspend fun purgeTombstones(before: Long) {
@@ -131,4 +146,15 @@ private class FakeEntryDao : EntryDao {
     override suspend fun deleteAll() {
         rows.clear()
     }
+}
+
+private class FakeIconSource : IconSource {
+    override suspend fun fetchAndStore(
+        entryId: String,
+        title: String,
+        url: String?,
+        allowFallback: Boolean,
+    ): File? = null
+
+    override fun deleteIcon(entryId: String) = Unit
 }

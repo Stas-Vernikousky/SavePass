@@ -110,6 +110,10 @@
     <string name="edit_notes_hint">Notes (optional)</string>
     <string name="edit_category_label">Category</string>
     <string name="edit_tags_hint">Tags, comma-separated</string>
+    <string name="edit_icon">Icon</string>
+    <string name="edit_icon_fetch">Find by name</string>
+    <string name="edit_icon_reset">Reset</string>
+    <string name="edit_icon_not_found">No icon found for this name</string>
     <string name="edit_generate_password">Generate password</string>
     <string name="edit_regenerate">Regenerate</string>
     <string name="edit_use_password">Use this password</string>

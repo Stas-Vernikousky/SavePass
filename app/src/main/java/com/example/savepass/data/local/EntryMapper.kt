@@ -20,6 +20,7 @@ fun EntryEntity.toDomain(codec: FieldCodec): VaultEntry = VaultEntry(
     createdAt = createdAt,
     updatedAt = updatedAt,
     deletedAt = deletedAt,
+    iconPath = iconPath,
 )
 
 fun VaultEntry.toEntity(codec: FieldCodec): EntryEntity = EntryEntity(
@@ -34,6 +35,7 @@ fun VaultEntry.toEntity(codec: FieldCodec): EntryEntity = EntryEntity(
     createdAt = createdAt,
     updatedAt = updatedAt,
     deletedAt = deletedAt,
+    iconPath = iconPath,
 )
 
 private const val TAG_SEPARATOR = ","

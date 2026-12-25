@@ -11,6 +11,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +31,14 @@ import com.example.savepass.ui.theme.StrengthStrong
 import com.example.savepass.ui.theme.StrengthWeak
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.graphics.asImageBitmap
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Colored circle with the first letter of the service name — the "logo". */
 @Composable
@@ -56,6 +65,42 @@ fun LetterAvatar(
 
 fun avatarColorFor(title: String): Color =
     AvatarPalette[abs(title.hashCode()) % AvatarPalette.size]
+
+/**
+ * Service icon: the stored favicon when available, the letter avatar
+ * as a fallback (missing file / never fetched).
+ */
+@Composable
+fun VaultIcon(
+    title: String,
+    iconPath: String?,
+    modifier: Modifier = Modifier,
+    size: Dp = 44.dp,
+) {
+    if (iconPath != null) {
+        val bitmap by produceState<android.graphics.Bitmap?>(
+            initialValue = null,
+            key1 = iconPath,
+        ) { value =
+            withContext(Dispatchers.IO) {
+                val file = File(iconPath)
+                if (file.exists()) BitmapFactory.decodeFile(iconPath) else null
+            }
+        }
+        val decoded = bitmap
+        if (decoded != null) {
+            Image(
+                bitmap = decoded.asImageBitmap(),
+                contentDescription = null,
+                modifier = modifier
+                    .size(size)
+                    .clip(RoundedCornerShape(12.dp)),
+            )
+            return
+        }
+    }
+    LetterAvatar(title, modifier, size)
+}
 
 /**
  * Strength bar + label, concept-style: «Надёжный · 96 бит».

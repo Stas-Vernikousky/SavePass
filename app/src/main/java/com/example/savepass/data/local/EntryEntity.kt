@@ -26,4 +26,6 @@ data class EntryEntity(
     val updatedAt: Long,
     /** Non-null means "deleted" (tombstone) — kept for Drive sync merge. */
     val deletedAt: Long? = null,
+    /** Local file with the service favicon — device-only, never synced. */
+    val iconPath: String? = null,
 )

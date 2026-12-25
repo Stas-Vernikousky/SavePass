@@ -16,6 +16,8 @@ data class VaultEntry(
     val createdAt: Long = 0L,
     val updatedAt: Long = 0L,
     val deletedAt: Long? = null,
+    /** Local favicon file — device-only, see [com.example.savepass.data.icon.IconFetcher]. */
+    val iconPath: String? = null,
 ) {
     val isActive: Boolean get() = deletedAt == null
 }

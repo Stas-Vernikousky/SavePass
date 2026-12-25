@@ -110,6 +110,10 @@
     <string name="edit_notes_hint">Заметки (необязательно)</string>
     <string name="edit_category_label">Категория</string>
     <string name="edit_tags_hint">Теги через запятую</string>
+    <string name="edit_icon">Иконка</string>
+    <string name="edit_icon_fetch">Подобрать по названию</string>
+    <string name="edit_icon_reset">Сбросить</string>
+    <string name="edit_icon_not_found">Иконка не найдена</string>
     <string name="edit_generate_password">Сгенерировать пароль</string>
     <string name="edit_regenerate">Обновить</string>
     <string name="edit_use_password">Использовать этот пароль</string>

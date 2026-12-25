@@ -58,6 +58,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.savepass.R
 import com.example.savepass.domain.model.EntryCategory
 import com.example.savepass.ui.common.LetterAvatar
+import com.example.savepass.ui.common.VaultIcon
 import com.example.savepass.ui.common.PasswordStrengthIndicator
 
 /**
@@ -163,7 +164,7 @@ fun EntryDetailScreen(
                             .padding(14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        LetterAvatar(title = current.title, size = 56.dp)
+                        VaultIcon(title = current.title, iconPath = current.iconPath, size = 56.dp)
                         Spacer(modifier = Modifier.width(14.dp))
                         Column {
                             Text(text = current.title, style = MaterialTheme.typography.titleLarge)

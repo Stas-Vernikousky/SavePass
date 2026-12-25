@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -21,6 +22,7 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -33,6 +35,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,6 +54,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.savepass.R
 import com.example.savepass.domain.model.EntryCategory
 import com.example.savepass.ui.common.PasswordStrengthIndicator
+import com.example.savepass.ui.common.VaultIcon
 import com.example.savepass.ui.detail.categoryNameRes
 
 /**
@@ -104,6 +108,44 @@ fun EntryEditScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                VaultIcon(
+                    title = state.title.ifBlank { "?" },
+                    iconPath = state.iconPath,
+                    size = 56.dp,
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Column {
+                    Text(
+                        text = stringResource(R.string.edit_icon),
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                    Row {
+                        if (state.iconFetching) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                            )
+                        } else {
+                            TextButton(onClick = viewModel::fetchIcon) {
+                                Text(stringResource(R.string.edit_icon_fetch))
+                            }
+                        }
+                        if (state.iconPath != null) {
+                            TextButton(onClick = viewModel::clearIcon) {
+                                Text(stringResource(R.string.edit_icon_reset))
+                            }
+                        }
+                    }
+                    if (state.iconMissing) {
+                        Text(
+                            text = stringResource(R.string.edit_icon_not_found),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                }
+            }
             OutlinedTextField(
                 value = state.title,
                 onValueChange = viewModel::onTitleChange,

@@ -27,6 +27,9 @@ interface EntryDao {
     @Query("UPDATE entries SET deletedAt = :timestamp, updatedAt = :timestamp WHERE id = :id")
     suspend fun softDelete(id: String, timestamp: Long)
 
+    @Query("UPDATE entries SET iconPath = :path WHERE id = :id")
+    suspend fun updateIconPath(id: String, path: String?)
+
     @Query("DELETE FROM entries WHERE deletedAt IS NOT NULL AND deletedAt < :before")
     suspend fun purgeTombstones(before: Long)
 

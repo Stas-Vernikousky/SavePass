@@ -65,6 +65,7 @@ import com.example.savepass.domain.model.SortOrder
 import com.example.savepass.domain.model.VaultEntry
 import com.example.savepass.ui.common.EmptyState
 import com.example.savepass.ui.common.LetterAvatar
+import com.example.savepass.ui.common.VaultIcon
 import com.example.savepass.ui.detail.categoryNameRes
 import java.text.DateFormat
 import java.util.Date
@@ -362,7 +363,7 @@ fun EntryCard(
                 .padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            LetterAvatar(title = entry.title, size = 44.dp)
+            VaultIcon(title = entry.title, iconPath = entry.iconPath, size = 44.dp)
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = entry.title, style = MaterialTheme.typography.titleMedium)

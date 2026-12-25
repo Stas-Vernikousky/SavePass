@@ -9,6 +9,8 @@ import com.example.savepass.data.repository.VaultRepositoryImpl
 import com.example.savepass.data.settings.DataStoreSettingsRepository
 import com.example.savepass.data.settings.SettingsRepository
 import com.example.savepass.data.work.WorkManagerSyncScheduler
+import com.example.savepass.data.icon.IconFetcher
+import com.example.savepass.data.icon.IconSource
 import com.example.savepass.data.update.GithubUpdateRepository
 import com.example.savepass.domain.repository.AppUpdateRepository
 import com.example.savepass.core.crypto.FieldCodec
@@ -57,6 +59,10 @@ abstract class BindingModule {
     @Binds
     @Singleton
     abstract fun bindAppUpdateRepository(impl: GithubUpdateRepository): AppUpdateRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindIconSource(impl: IconFetcher): IconSource
 }
 
 @Module
@@ -71,6 +77,7 @@ object DataModule {
     @Singleton
     fun provideVaultDatabase(@ApplicationContext context: Context): VaultDatabase =
         Room.databaseBuilder(context, VaultDatabase::class.java, VaultDatabase.NAME)
+            .addMigrations(VaultDatabase.MIGRATION_1_2)
             .build()
 
     @Provides
