@@ -75,9 +75,10 @@ class EntryEditViewModel @Inject constructor(
                 }
             }
         } else {
-            // Auto-suggest for new entries.
-            val suggested = generatePasswordUseCase(GeneratorOptions())
-            _ui.update { it.copy(password = suggested, generatedPassword = suggested) }
+            // The password field starts EMPTY. A strong candidate is still
+            // prepared for the generator panel — «Использовать этот пароль»
+            // applies it explicitly when the user wants it.
+            _ui.update { it.copy(generatedPassword = generatePasswordUseCase(GeneratorOptions())) }
         }
     }
 

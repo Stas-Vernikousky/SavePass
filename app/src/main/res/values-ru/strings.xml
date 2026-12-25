@@ -173,6 +173,23 @@
     <string name="error_drive">Ошибка Google Drive. Попробуйте позже.</string>
     <string name="error_encryption">Ошибка расшифровки.</string>
     <string name="error_wrong_password">Облачная копия создана с другим мастер-паролем. Разблокируйтесь мастер-паролем и повторите.</string>
+    <string name="error_signin_generic">Ошибка входа в Google (код %1$d). Попробуйте позже.</string>
+    <string name="error_oauth_developer">Приложение не зарегистрировано в Google: создайте в Google Cloud Console OAuth-клиент (Android) для пакета com.example.savepass с SHA-1 debug-ключа и включите Drive API. Подробности — в README проекта.</string>
+
+    <!-- Обновления -->
+    <string name="settings_updates_section">Обновления</string>
+    <string name="update_current_version">Текущая версия: %1$s</string>
+    <string name="update_check">Проверить обновления</string>
+    <string name="update_checking">Проверяем…</string>
+    <string name="update_up_to_date">У вас последняя версия</string>
+    <string name="update_available">Доступна версия %1$s</string>
+    <string name="update_download">Скачать и установить</string>
+    <string name="update_downloading">Загрузка… %1$d%%</string>
+    <string name="update_ready">Обновление загружено — готово к установке</string>
+    <string name="update_install">Установить</string>
+    <string name="update_check_failed">Не удалось проверить обновления. Проверьте сеть.</string>
+    <string name="update_download_failed">Не удалось загрузить обновление. Проверьте сеть и попробуйте снова.</string>
+    <string name="update_install_permission">Разрешите SavePass установку приложений в настройках системы и нажмите «Установить».</string>
 
     <!-- Описания для доступности -->
     <string name="cd_show_password">Показать пароль</string>

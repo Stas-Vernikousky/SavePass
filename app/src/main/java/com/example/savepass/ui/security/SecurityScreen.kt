@@ -26,6 +26,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.savepass.R
+import com.example.savepass.domain.model.AppUpdate
 import com.example.savepass.ui.home.formatTimestamp
 
 /**
@@ -59,6 +61,7 @@ fun SecurityScreen(viewModel: SecurityViewModel = hiltViewModel()) {
     val syncing by viewModel.syncing.collectAsStateWithLifecycle()
     val messageRes by viewModel.messageRes.collectAsStateWithLifecycle()
     val errorRes by viewModel.errorRes.collectAsStateWithLifecycle()
+    val updateState by viewModel.updateState.collectAsStateWithLifecycle()
 
     val context = LocalContext.current
     val activity = LocalActivity.current
@@ -162,6 +165,21 @@ fun SecurityScreen(viewModel: SecurityViewModel = hiltViewModel()) {
 
         Spacer(modifier = Modifier.height(24.dp))
         Text(
+            text = stringResource(R.string.settings_updates_section),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        UpdateCard(
+            state = updateState,
+            currentVersion = viewModel.currentVersion,
+            onCheck = viewModel::checkForUpdates,
+            onDownload = viewModel::downloadAndInstall,
+            onInstall = viewModel::installDownloaded,
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+        Text(
             text = stringResource(R.string.settings_security_section),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.primary,
@@ -203,4 +221,104 @@ private fun InfoText(text: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(vertical = 6.dp),
     )
+}
+
+/** Concept-style card: current version + update state machine. */
+@Composable
+private fun UpdateCard(
+    state: UpdateState,
+    currentVersion: String,
+    onCheck: () -> Unit,
+    onDownload: (AppUpdate) -> Unit,
+    onInstall: () -> Unit,
+) {
+    Card(
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().padding(14.dp)) {
+            Text(
+                text = stringResource(R.string.update_current_version, currentVersion),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            when (state) {
+                is UpdateState.Checking -> {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.update_checking),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                }
+
+                is UpdateState.UpToDate -> Text(
+                    text = stringResource(R.string.update_up_to_date),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+
+                is UpdateState.Available -> {
+                    Text(
+                        text = stringResource(R.string.update_available, state.update.versionName),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        text = state.update.releaseTitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Button(
+                        onClick = { onDownload(state.update) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(stringResource(R.string.update_download))
+                    }
+                }
+
+                is UpdateState.Downloading -> {
+                    LinearProgressIndicator(
+                        progress = { state.progress / 100f },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = stringResource(R.string.update_downloading, state.progress),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+
+                is UpdateState.Ready -> {
+                    Text(
+                        text = stringResource(R.string.update_ready),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Button(onClick = onInstall, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.update_install))
+                    }
+                }
+
+                is UpdateState.Error -> Text(
+                    text = stringResource(state.messageRes),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+
+                UpdateState.Idle -> Unit
+            }
+            val isBusy = state is UpdateState.Checking || state is UpdateState.Downloading
+            if (!isBusy) {
+                TextButton(onClick = onCheck) {
+                    Text(stringResource(R.string.update_check))
+                }
+            }
+        }
+    }
 }

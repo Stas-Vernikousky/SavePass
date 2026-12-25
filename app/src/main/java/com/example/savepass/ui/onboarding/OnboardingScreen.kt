@@ -66,6 +66,7 @@ fun OnboardingScreen(viewModel: OnboardingViewModel = hiltViewModel()) {
     val confirm by viewModel.confirm.collectAsStateWithLifecycle()
     val errorRes by viewModel.errorRes.collectAsStateWithLifecycle()
     val driveEmail by viewModel.driveEmail.collectAsStateWithLifecycle()
+    val driveErrorRes by viewModel.driveErrorRes.collectAsStateWithLifecycle()
 
     val pagerState = rememberPagerState(pageCount = { 3 })
     val scope = rememberCoroutineScope()
@@ -90,6 +91,7 @@ fun OnboardingScreen(viewModel: OnboardingViewModel = hiltViewModel()) {
 
                     1 -> DrivePage(
                         connectedEmail = driveEmail,
+                        errorRes = driveErrorRes,
                         onConnect = { activity?.let { signInLauncher.launch(viewModel.signInIntent(it)) } },
                     )
 
@@ -173,7 +175,7 @@ private fun InfoPage(icon: ImageVector, titleRes: Int, textRes: Int) {
 }
 
 @Composable
-private fun DrivePage(connectedEmail: String?, onConnect: () -> Unit) {
+private fun DrivePage(connectedEmail: String?, errorRes: Int?, onConnect: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -190,6 +192,14 @@ private fun DrivePage(connectedEmail: String?, onConnect: () -> Unit) {
         } else {
             OutlinedButton(onClick = onConnect) {
                 Text(stringResource(R.string.onboarding_drive_connect))
+            }
+            errorRes?.let { error ->
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = stringResource(error),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
             }
         }
     }

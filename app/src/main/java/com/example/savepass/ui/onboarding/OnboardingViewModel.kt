@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.savepass.R
 import com.example.savepass.core.crypto.VaultCrypto
 import com.example.savepass.data.drive.GoogleAuthManager
+import com.example.savepass.data.drive.SignInResult
 import com.example.savepass.data.settings.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -39,14 +40,24 @@ class OnboardingViewModel @Inject constructor(
     private val _driveEmail = MutableStateFlow<String?>(null)
     val driveEmail: StateFlow<String?> = _driveEmail.asStateFlow()
 
+    private val _driveErrorRes = MutableStateFlow<Int?>(null)
+    val driveErrorRes: StateFlow<Int?> = _driveErrorRes.asStateFlow()
+
     fun signInIntent(activity: Activity): Intent = googleAuthManager.signInIntent(activity)
 
     /** Called with the ActivityResult data after the Google sign-in flow. */
     fun onDriveResult(data: Intent?) {
-        val email = googleAuthManager.handleSignInResult(data)
-        if (email != null) {
-            _driveEmail.value = email
-            viewModelScope.launch { settingsRepository.setGoogleAccountEmail(email) }
+        when (val result = googleAuthManager.handleSignInResult(data)) {
+            is SignInResult.Success -> {
+                _driveErrorRes.value = null
+                _driveEmail.value = result.email
+                viewModelScope.launch { settingsRepository.setGoogleAccountEmail(result.email) }
+            }
+
+            is SignInResult.Error ->
+                _driveErrorRes.value = googleAuthManager.errorMessageRes(result.statusCode)
+
+            SignInResult.Cancelled -> Unit
         }
     }
 

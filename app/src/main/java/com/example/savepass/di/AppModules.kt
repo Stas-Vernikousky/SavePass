@@ -9,6 +9,8 @@ import com.example.savepass.data.repository.VaultRepositoryImpl
 import com.example.savepass.data.settings.DataStoreSettingsRepository
 import com.example.savepass.data.settings.SettingsRepository
 import com.example.savepass.data.work.WorkManagerSyncScheduler
+import com.example.savepass.data.update.GithubUpdateRepository
+import com.example.savepass.domain.repository.AppUpdateRepository
 import com.example.savepass.core.crypto.FieldCodec
 import com.example.savepass.core.crypto.VaultCrypto
 import com.example.savepass.core.sync.SyncScheduler
@@ -51,6 +53,10 @@ abstract class BindingModule {
     @Binds
     @Singleton
     abstract fun bindFieldCodec(impl: VaultCrypto): FieldCodec
+
+    @Binds
+    @Singleton
+    abstract fun bindAppUpdateRepository(impl: GithubUpdateRepository): AppUpdateRepository
 }
 
 @Module

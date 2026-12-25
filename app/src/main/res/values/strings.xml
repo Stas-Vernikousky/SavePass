@@ -173,6 +173,23 @@
     <string name="error_drive">Google Drive error. Try again later.</string>
     <string name="error_encryption">Decryption error.</string>
     <string name="error_wrong_password">The cloud backup uses a different master password. Unlock with the master password and try again.</string>
+    <string name="error_signin_generic">Google sign-in failed (code %1$d). Try again later.</string>
+    <string name="error_oauth_developer">App not registered with Google: create an OAuth client (Android) for package com.example.savepass with the debug-key SHA-1 in Google Cloud Console and enable the Drive API. See the project README.</string>
+
+    <!-- Updates -->
+    <string name="settings_updates_section">Updates</string>
+    <string name="update_current_version">Current version: %1$s</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_up_to_date">You have the latest version</string>
+    <string name="update_available">Version %1$s is available</string>
+    <string name="update_download">Download and install</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_ready">Update downloaded — ready to install</string>
+    <string name="update_install">Install</string>
+    <string name="update_check_failed">Could not check for updates. Check the network.</string>
+    <string name="update_download_failed">Download failed. Check the network and try again.</string>
+    <string name="update_install_permission">Allow SavePass to install apps in system settings, then tap “Install”.</string>
 
     <!-- Content descriptions -->
     <string name="cd_show_password">Show password</string>
