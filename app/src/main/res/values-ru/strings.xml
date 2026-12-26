@@ -193,6 +193,8 @@
     <string name="update_ready">Обновление загружено — готово к установке</string>
     <string name="update_install">Установить</string>
     <string name="update_check_failed">Не удалось проверить обновления. Проверьте сеть.</string>
+    <string name="update_no_connection">Нет подключения к интернету. Проверьте сеть и попробуйте снова.</string>
+    <string name="update_rate_limited">GitHub сейчас ограничивает количество запросов. Попробуйте через несколько минут.</string>
     <string name="update_download_failed">Не удалось загрузить обновление. Проверьте сеть и попробуйте снова.</string>
     <string name="update_install_permission">Разрешите SavePass установку приложений в настройках системы и нажмите «Установить».</string>
 

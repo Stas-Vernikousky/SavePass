@@ -193,6 +193,8 @@
     <string name="update_ready">Update downloaded — ready to install</string>
     <string name="update_install">Install</string>
     <string name="update_check_failed">Could not check for updates. Check the network.</string>
+    <string name="update_no_connection">No internet connection. Check the network and try again.</string>
+    <string name="update_rate_limited">GitHub is limiting requests right now. Try again in a few minutes.</string>
     <string name="update_download_failed">Download failed. Check the network and try again.</string>
     <string name="update_install_permission">Allow SavePass to install apps in system settings, then tap “Install”.</string>
 
