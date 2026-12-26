@@ -151,6 +151,7 @@
     <string name="settings_autofill_info">To enable autofill: system settings → Passwords &amp; accounts → Autofill service → SavePass.</string>
     <string name="settings_clipboard_info">Copied values are erased from the clipboard after 60 seconds.</string>
     <string name="settings_lock_now">Lock now</string>
+    <string name="security_autofill_enable">Enable autofill (set SavePass as provider)</string>
     <string name="settings_change_password">Change master password</string>
     <string name="settings_change_password_hint">New master password</string>
     <string name="settings_change_password_done">Master password updated</string>

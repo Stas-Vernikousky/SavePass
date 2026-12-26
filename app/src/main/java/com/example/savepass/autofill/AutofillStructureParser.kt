@@ -1,6 +1,7 @@
 package com.example.savepass.autofill
 
 import android.app.assist.AssistStructure
+import android.util.Log
 import android.view.autofill.AutofillId
 
 /** Fields of the client app that SavePass can fill. */
@@ -18,6 +19,31 @@ data class AutofillTargets(
  * gets a dedicated strategy because its login form is phone-based.
  */
 object AutofillStructureParser {
+
+    /**
+     * Debug dump of editable fields (structure metadata only — values are
+     * never logged). Filter adb logcat with: adb logcat -s SavePassAutofill
+     */
+    fun dumpFields(structure: AssistStructure) {
+        fun walk(node: AssistStructure.ViewNode) {
+            val editable = node.inputType != 0 || !node.hint.isNullOrEmpty() || node.autofillHints != null
+            if (editable && node.autofillId != null) {
+                Log.d(
+                    DUMP_TAG,
+                    "field class=${node.className} idEntry=${node.idEntry} hint=\"${node.hint}\" " +
+                        "hints=${node.autofillHints?.joinToString(",")} " +
+                        "inputType=0x${Integer.toHexString(node.inputType)} " +
+                        "focused=${node.isFocused} autofillType=${node.autofillType}",
+                )
+            }
+            for (index in 0 until node.childCount) {
+                walk(node.getChildAt(index))
+            }
+        }
+        for (index in 0 until structure.windowNodeCount) {
+            walk(structure.getWindowNodeAt(index).rootViewNode)
+        }
+    }
 
     /** Actual store id is by.malankabn.app; by.malanka.* kept for safety. */
     private val MALANKA_PACKAGE_PREFIXES = listOf("by.malankabn", "by.malanka")
@@ -66,4 +92,6 @@ object AutofillStructureParser {
             appPackage = structure.activityComponent?.packageName.orEmpty(),
         )
     }
+
+    private const val DUMP_TAG = "SavePassAutofill"
 }

@@ -2,6 +2,8 @@ package com.example.savepass.ui.security
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.savepass.R
@@ -128,6 +130,17 @@ class SecurityViewModel @Inject constructor(
 
     fun lockNow() {
         vaultCrypto.lock()
+    }
+
+    /** Opens the system screen/dialog to pick SavePass as the autofill provider. */
+    fun openAutofillSettings(activity: Activity) {
+        val direct = Intent(Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE)
+            .setData(Uri.parse("package:${activity.packageName}"))
+        runCatching {
+            activity.startActivity(direct)
+        }.onFailure {
+            runCatching { activity.startActivity(Intent(Settings.ACTION_SETTINGS)) }
+        }
     }
 
     fun dismissMessage() {

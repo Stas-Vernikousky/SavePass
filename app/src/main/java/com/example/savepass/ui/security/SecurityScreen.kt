@@ -198,6 +198,13 @@ fun SecurityScreen(viewModel: SecurityViewModel = hiltViewModel()) {
             Text(stringResource(R.string.settings_lock_now))
         }
         Spacer(modifier = Modifier.height(12.dp))
+        TextButton(
+            onClick = { activity?.let(viewModel::openAutofillSettings) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.security_autofill_enable))
+        }
+        Spacer(modifier = Modifier.height(12.dp))
         InfoText(stringResource(R.string.settings_lock_info))
         InfoText(stringResource(R.string.settings_clipboard_info))
         InfoText(stringResource(R.string.settings_autofill_info))

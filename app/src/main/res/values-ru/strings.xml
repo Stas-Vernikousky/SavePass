@@ -151,6 +151,7 @@
     <string name="settings_autofill_info">Чтобы включить автозаполнение: настройки системы → Пароли и аккаунты → Сервис автозаполнения → SavePass.</string>
     <string name="settings_clipboard_info">Скопированные значения удаляются из буфера обмена через 60 секунд.</string>
     <string name="settings_lock_now">Заблокировать сейчас</string>
+    <string name="security_autofill_enable">Включить автозаполнение (сделать SavePass провайдером)</string>
     <string name="settings_change_password">Сменить мастер-пароль</string>
     <string name="settings_change_password_hint">Новый мастер-пароль</string>
     <string name="settings_change_password_done">Мастер-пароль обновлён</string>

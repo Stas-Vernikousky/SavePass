@@ -40,6 +40,9 @@ const val EXTRA_PASSWORD_ID = "com.example.savepass.EXTRA_PASSWORD_ID"
  *  3. it answers with auth-gated datasets (empty values + auth PendingIntent);
  *  4. after the user picks a dataset and confirms with biometrics, the real
  *     (decrypted) values are delivered — never decrypted without biometrics.
+ *
+ * Field values are NEVER logged; only structure metadata is, to diagnose
+ * apps whose login forms do not trigger suggestions (see logcat tag).
  */
 @AndroidEntryPoint
 class SavePassAutofillService : AutofillService() {
@@ -53,22 +56,51 @@ class SavePassAutofillService : AutofillService() {
         cancellationSignal: CancellationSignal,
         callback: FillCallback,
     ) {
-        val structure = request.fillContexts.lastOrNull()?.structure
-        if (structure == null) {
+        if (request.fillContexts.isEmpty()) {
+            Log.i(TAG, "Fill request without contexts")
             callback.onSuccess(null)
             return
         }
-        val targets = AutofillStructureParser.parse(structure)
+
+        // Some apps (e.g. Malanka) keep the login form in an earlier context
+        // than the focused one: scan newest-first and prefer a context that
+        // actually contains a password field, then one with a login field.
+        val parsed = request.fillContexts
+            .asReversed()
+            .map { context ->
+                AutofillStructureParser.dumpFields(context.structure)
+                AutofillStructureParser.parse(context.structure)
+            }
+            .also { list ->
+                list.forEachIndexed { index, targets ->
+                    Log.d(
+                        TAG,
+                        "context#$index pkg=${targets.appPackage} user=${targets.usernameId != null} " +
+                            "pass=${targets.passwordId != null} domain=${targets.webDomain}",
+                    )
+                }
+            }
+        val targets = parsed.firstOrNull { it.passwordId != null }
+            ?: parsed.firstOrNull { it.usernameId != null }
+            ?: parsed.first()
+
         if (targets.usernameId == null && targets.passwordId == null) {
+            Log.i(TAG, "No fillable fields, skipping (pkg=${targets.appPackage})")
             callback.onSuccess(null)
             return
         }
+        Log.i(
+            TAG,
+            "Filling pkg=${targets.appPackage} user=${targets.usernameId != null} " +
+                "pass=${targets.passwordId != null} domain=${targets.webDomain}",
+        )
 
         serviceScope.launch {
             try {
                 val all = vaultRepository.observeActiveEntries().first()
                 val matched = all.filter { AutofillMatcher.matches(it, targets.webDomain, targets.appPackage) }
                 val chosen = matched.ifEmpty { all }.take(MAX_DATASETS)
+                Log.i(TAG, "Datasets: ${chosen.size} of ${all.size} entries")
                 if (chosen.isEmpty()) {
                     callback.onSuccess(null)
                     return@launch
