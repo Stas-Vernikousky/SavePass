@@ -16,3 +16,6 @@ local.properties
 *.jks
 *.keystore
 *.keystore.id
+
+# Temporary device UI dumps (diagnostics)
+.artifacts_dump*.xml
