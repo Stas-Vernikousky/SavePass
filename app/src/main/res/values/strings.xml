@@ -183,6 +183,14 @@
 
     <!-- Updates -->
     <string name="settings_updates_section">Updates</string>
+
+    <!-- CSV import -->
+    <string name="settings_import_section">Import passwords</string>
+    <string name="import_hint">Supports CSV files exported from Google Password Manager, Chrome and other password managers. Delete the file after importing — it contains passwords in plain text.</string>
+    <string name="import_button">Choose CSV file</string>
+    <string name="import_success">Imported: %1$d, skipped (duplicates): %2$d</string>
+    <string name="import_error_read">Could not read the file. Pick a CSV export.</string>
+    <string name="import_error_empty">No passwords found in the file.</string>
     <string name="update_current_version">Current version: %1$s</string>
     <string name="update_check">Check for updates</string>
     <string name="update_checking">Checking…</string>

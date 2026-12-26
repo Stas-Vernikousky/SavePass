@@ -1,30 +1,48 @@
 package com.example.savepass.ui.settings
 
+import android.content.ContentResolver
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.savepass.R
 import com.example.savepass.core.crypto.VaultCrypto
+import com.example.savepass.data.csv.CsvImportParser
 import com.example.savepass.data.settings.SettingsRepository
 import com.example.savepass.data.settings.ThemeMode
 import com.example.savepass.data.update.ApkInstaller
+import com.example.savepass.data.csv.CsvParseResult
 import com.example.savepass.domain.model.AppUpdate
+import com.example.savepass.domain.model.VaultEntry
 import com.example.savepass.domain.repository.AppUpdateRepository
+import com.example.savepass.domain.repository.VaultRepository
 import com.example.savepass.domain.usecase.CheckForUpdatesUseCase
 import com.example.savepass.domain.usecase.DownloadUpdateUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.File
+import java.util.UUID
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class SettingsUiState(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
 )
+
+/** Lifecycle of the CSV import. */
+sealed interface ImportState {
+    data object Idle : ImportState
+    data object Reading : ImportState
+    data class Success(val imported: Int, val skipped: Int) : ImportState
+    data class Error(val messageRes: Int) : ImportState
+}
 
 /** Lifecycle of the in-app update flow. */
 sealed interface UpdateState {
@@ -37,11 +55,12 @@ sealed interface UpdateState {
     data class Error(val messageRes: Int) : UpdateState
 }
 
-/** Settings tab: appearance, master password and the in-app updater. */
+/** Settings tab: appearance, master password, CSV import and the updater. */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val vaultCrypto: VaultCrypto,
+    private val vaultRepository: VaultRepository,
     private val checkForUpdatesUseCase: CheckForUpdatesUseCase,
     private val downloadUpdateUseCase: DownloadUpdateUseCase,
     private val installer: ApkInstaller,
@@ -59,6 +78,9 @@ class SettingsViewModel @Inject constructor(
 
     private val _updateState = MutableStateFlow<UpdateState>(UpdateState.Idle)
     val updateState: StateFlow<UpdateState> = _updateState.asStateFlow()
+
+    private val _importState = MutableStateFlow<ImportState>(ImportState.Idle)
+    val importState: StateFlow<ImportState> = _importState.asStateFlow()
 
     init {
         // Auto-check once when the tab opens.
@@ -130,4 +152,59 @@ class SettingsViewModel @Inject constructor(
             }
         }
     }
+
+    // ---- CSV import ----
+
+    /**
+     * Reads the picked CSV file (Google Password Manager / Chrome / Bitwarden
+     * export), parses and imports it into the encrypted vault. Duplicates
+     * (same title + username, case-insensitive) are skipped. The file itself
+     * is never modified or persisted; contents are never logged.
+     */
+    fun importCsv(uri: Uri, contentResolver: ContentResolver) {
+        if (_importState.value is ImportState.Reading) return
+        viewModelScope.launch {
+            _importState.value = ImportState.Reading
+            _importState.value = runCatching {
+                val content = withContext(Dispatchers.IO) {
+                    contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                }
+                if (content.isNullOrBlank()) {
+                    ImportState.Error(R.string.import_error_read)
+                } else {
+                    importParsed(CsvImportParser.parse(content))
+                }
+            }.getOrElse { ImportState.Error(R.string.import_error_read) }
+        }
+    }
+
+    private suspend fun importParsed(parsed: CsvParseResult): ImportState {
+        if (parsed.credentials.isEmpty()) return ImportState.Error(R.string.import_error_empty)
+        val existing = vaultRepository.observeActiveEntries().first()
+            .mapTo(HashSet()) { importKey(it.title, it.login) }
+        var imported = 0
+        var skipped = parsed.skippedRows
+        for (credential in parsed.credentials) {
+            if (!existing.add(importKey(credential.title, credential.username))) {
+                skipped++
+                continue
+            }
+            val saved = vaultRepository.save(
+                VaultEntry(
+                    id = UUID.randomUUID().toString(),
+                    title = credential.title,
+                    login = credential.username,
+                    password = credential.password,
+                    url = credential.url,
+                    notes = credential.notes,
+                    category = credential.category,
+                ),
+            )
+            if (saved.isSuccess) imported++ else skipped++
+        }
+        return ImportState.Success(imported, skipped)
+    }
+
+    private fun importKey(title: String, username: String?): String =
+        title.trim().lowercase() + "|" + username.orEmpty().trim().lowercase()
 }

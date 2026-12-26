@@ -183,6 +183,14 @@
 
     <!-- Обновления -->
     <string name="settings_updates_section">Обновления</string>
+
+    <!-- Импорт CSV -->
+    <string name="settings_import_section">Импорт паролей</string>
+    <string name="import_hint">Поддерживаются CSV-файлы из Google Password Manager, Chrome и других менеджеров паролей. После импорта удалите файл — в нём пароли хранятся в открытом виде.</string>
+    <string name="import_button">Выбрать CSV-файл</string>
+    <string name="import_success">Импортировано: %1$d, пропущено (дубликаты): %2$d</string>
+    <string name="import_error_read">Не удалось прочитать файл. Выберите CSV-экспорт.</string>
+    <string name="import_error_empty">В файле не найдено паролей.</string>
     <string name="update_current_version">Текущая версия: %1$s</string>
     <string name="update_check">Проверить обновления</string>
     <string name="update_checking">Проверяем…</string>
