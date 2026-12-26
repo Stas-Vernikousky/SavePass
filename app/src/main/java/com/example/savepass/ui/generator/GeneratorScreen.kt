@@ -2,6 +2,7 @@ package com.example.savepass.ui.generator
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -100,6 +101,7 @@ fun GeneratorScreen(viewModel: GeneratorViewModel = hiltViewModel()) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         OutlinedButton(
                             onClick = viewModel::regenerate,
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                             modifier = Modifier.weight(1f),
                         ) {
                             Icon(
@@ -108,10 +110,11 @@ fun GeneratorScreen(viewModel: GeneratorViewModel = hiltViewModel()) {
                                 modifier = Modifier.size(18.dp),
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.edit_regenerate))
+                            Text(stringResource(R.string.edit_regenerate), maxLines = 1)
                         }
                         Button(
                             onClick = { viewModel.copyToClipboard(context) },
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                             modifier = Modifier.weight(1f),
                         ) {
                             Icon(
@@ -120,7 +123,7 @@ fun GeneratorScreen(viewModel: GeneratorViewModel = hiltViewModel()) {
                                 modifier = Modifier.size(18.dp),
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.copy))
+                            Text(stringResource(R.string.copy), maxLines = 1)
                         }
                     }
                 }
